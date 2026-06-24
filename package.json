@@ -1,0 +1,24 @@
+{
+  "name": "accountops-lite",
+  "version": "1.0.0",
+  "description": "Portfolio-ready accounting operations and reconciliation system built with Node.js, Express, EJS, and JSON persistence.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [
+    "accounting",
+    "portfolio",
+    "express",
+    "double-entry",
+    "reconciliation"
+  ],
+  "author": "Portfolio Project",
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0"
+  }
+}

@@ -1,0 +1,16 @@
+<%- include('../partials/header', { title: 'Record Expense' }) %>
+<form class="card form-card wide" method="post" action="/expenses">
+  <h2>New Direct Expense</h2>
+  <div class="form-grid">
+    <div><label>Expense Date</label><input type="date" name="expense_date" value="<%= today %>" required></div>
+    <div><label>Vendor / Payee</label><input name="vendor_name" required></div>
+    <div class="span-2"><label>Description</label><input name="description" required></div>
+    <div><label>Expense Category</label><select name="category_account_id" required><% expenseAccounts.forEach(a => { %><option value="<%= a.id %>"><%= a.account_code %> - <%= a.account_name %></option><% }) %></select></div>
+    <div><label>Paid From</label><select name="payment_account_id" required><% paymentAccounts.forEach(a => { %><option value="<%= a.id %>"><%= a.account_code %> - <%= a.account_name %></option><% }) %></select></div>
+    <div><label>Payment Method</label><input name="payment_method" value="Bank Transfer" required></div>
+    <div><label>Amount</label><input type="number" name="amount" step="0.01" required></div>
+  </div>
+  <div class="button-row"><a class="btn btn-outline" href="/expenses">Cancel</a><button class="btn btn-primary">Post Expense</button></div>
+  <p class="muted small">This records a direct cash expense and creates a posted journal entry immediately.</p>
+</form>
+<%- include('../partials/footer') %>

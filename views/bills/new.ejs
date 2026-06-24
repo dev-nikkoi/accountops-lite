@@ -1,0 +1,15 @@
+<%- include('../partials/header', { title: 'Record Vendor Bill' }) %>
+<form class="card form-card wide" method="post" action="/bills">
+  <h2>New Vendor Bill</h2>
+  <div class="form-grid">
+    <div><label>Vendor</label><select name="vendor_id" required><% vendors.forEach(v => { %><option value="<%= v.id %>"><%= v.vendor_name %></option><% }) %></select></div>
+    <div><label>Bill Date</label><input type="date" name="bill_date" value="<%= today %>" required></div>
+    <div><label>Due Date</label><input type="date" name="due_date" required></div>
+    <div><label>Expense Account</label><select name="expense_account_id" required><% expenseAccounts.forEach(a => { %><option value="<%= a.id %>"><%= a.account_code %> - <%= a.account_name %></option><% }) %></select></div>
+    <div class="span-2"><label>Description</label><input name="description" required></div>
+    <div><label>Amount</label><input type="number" name="amount" step="0.01" required></div>
+  </div>
+  <div class="button-row"><a class="btn btn-outline" href="/bills">Cancel</a><button class="btn btn-primary">Create Draft</button></div>
+  <p class="muted small">Posting creates: Debit selected expense account, Credit Accounts Payable.</p>
+</form>
+<%- include('../partials/footer') %>

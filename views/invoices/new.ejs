@@ -1,0 +1,16 @@
+<%- include('../partials/header', { title: 'Create Invoice' }) %>
+<form class="card form-card wide" method="post" action="/invoices">
+  <h2>New Customer Invoice</h2>
+  <div class="form-grid">
+    <div><label>Customer</label><select name="customer_id" required><% customers.forEach(c => { %><option value="<%= c.id %>"><%= c.customer_name %></option><% }) %></select></div>
+    <div><label>Invoice Date</label><input type="date" name="invoice_date" value="<%= today %>" required></div>
+    <div><label>Due Date</label><input type="date" name="due_date" required></div>
+    <div><label>Income Account</label><select name="income_account_id" required><% incomeAccounts.forEach(a => { %><option value="<%= a.id %>"><%= a.account_code %> - <%= a.account_name %></option><% }) %></select></div>
+    <div class="span-2"><label>Description</label><input name="description" placeholder="Service or product description" required></div>
+    <div><label>Quantity</label><input type="number" name="quantity" step="0.01" value="1" required></div>
+    <div><label>Unit Price</label><input type="number" name="unit_price" step="0.01" required></div>
+  </div>
+  <div class="button-row"><a class="btn btn-outline" href="/invoices">Cancel</a><button class="btn btn-primary">Create Draft</button></div>
+  <p class="muted small">Posting creates: Debit Accounts Receivable, Credit selected income account.</p>
+</form>
+<%- include('../partials/footer') %>

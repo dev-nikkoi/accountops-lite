@@ -1,0 +1,36 @@
+<%- include('../partials/header', { title: 'Bills / Accounts Payable' }) %>
+<div class="page-actions"><a class="btn btn-primary" href="/bills/new">Record Bill</a></div>
+<div class="card">
+  <h2>Vendor Bill Register</h2>
+  <table>
+    <thead><tr><th>No.</th><th>Vendor</th><th>Bill Date</th><th>Due</th><th>Total</th><th>Paid</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      <% bills.slice().reverse().forEach(bill => { const vendor = vendors.find(v => v.id === bill.vendor_id); const balance = bill.total_amount - (bill.paid_amount || 0); %>
+        <tr>
+          <td><strong><%= bill.bill_no %></strong></td>
+          <td><%= vendor ? vendor.vendor_name : '' %></td>
+          <td><%= bill.bill_date %></td>
+          <td><%= bill.due_date %></td>
+          <td>₱<%= formatMoney(bill.total_amount) %></td>
+          <td>₱<%= formatMoney(bill.paid_amount || 0) %></td>
+          <td><span class="pill <%= bill.status === 'Draft' ? 'pill-warn' : bill.status === 'Paid' ? 'pill-good' : '' %>"><%= bill.status %></span></td>
+          <td class="actions">
+            <% if (bill.status === 'Draft') { %>
+              <form method="post" action="/bills/<%= bill.id %>/post"><button class="btn btn-sm">Post</button></form>
+            <% } else if (balance > 0) { %>
+              <form method="post" action="/bills/<%= bill.id %>/pay" class="inline-form">
+                <input type="date" name="payment_date" value="<%= new Date().toISOString().slice(0,10) %>" required>
+                <input type="number" step="0.01" min="0.01" max="<%= balance %>" name="amount" value="<%= balance %>" required>
+                <input type="hidden" name="payment_method" value="Bank Transfer">
+                <button class="btn btn-sm">Pay Bill</button>
+              </form>
+            <% } else { %>
+              <span class="muted">No action</span>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,23 @@
+<%- include('../partials/header', { title: 'Expenses' }) %>
+<div class="page-actions"><a class="btn btn-primary" href="/expenses/new">Record Expense</a></div>
+<div class="card">
+  <h2>Direct Expense Register</h2>
+  <table>
+    <thead><tr><th>No.</th><th>Date</th><th>Vendor</th><th>Description</th><th>Category</th><th>Payment</th><th>Amount</th><th>Status</th></tr></thead>
+    <tbody>
+      <% expenses.slice().reverse().forEach(expense => { %>
+        <tr>
+          <td><strong><%= expense.expense_no %></strong></td>
+          <td><%= expense.expense_date %></td>
+          <td><%= expense.vendor_name %></td>
+          <td><%= expense.description %></td>
+          <td><%= accountName(expense.category_account_id) %></td>
+          <td><%= accountName(expense.payment_account_id) %></td>
+          <td>₱<%= formatMoney(expense.amount) %></td>
+          <td><span class="pill pill-good"><%= expense.status %></span></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>

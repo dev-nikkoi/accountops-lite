@@ -1,0 +1,24 @@
+<%- include('partials/header', { title: 'Period Locking' }) %>
+<section class="grid two-col top-align">
+  <div class="card">
+    <h2>Locked Accounting Periods</h2>
+    <% if (lockedPeriods.length === 0) { %><p class="muted">No accounting period is currently locked.</p><% } %>
+    <div class="period-list">
+      <% lockedPeriods.forEach(period => { %>
+        <form method="post" action="/settings/unlock-period" class="period-item">
+          <strong><%= period %></strong>
+          <input type="hidden" name="period" value="<%= period %>">
+          <button class="btn btn-sm btn-outline">Unlock</button>
+        </form>
+      <% }) %>
+    </div>
+  </div>
+  <form class="card form-card" method="post" action="/settings/lock-period">
+    <h2>Lock a Period</h2>
+    <label>Accounting Period</label>
+    <input type="month" name="period" required>
+    <button class="btn btn-primary">Lock Period</button>
+    <p class="muted small">Once locked, users cannot create or post transactions dated within that month.</p>
+  </form>
+</section>
+<%- include('partials/footer') %>

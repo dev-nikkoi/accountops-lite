@@ -1,0 +1,19 @@
+<%- include('../partials/header', { title: 'General Ledger' }) %>
+<%- include('../partials/reports-nav') %>
+<form class="filter-bar" method="get">
+  <label>Account</label>
+  <select name="account_id"><option value="">All accounts</option><% accounts.forEach(a => { %><option value="<%= a.id %>" <%= Number(accountId) === a.id ? 'selected' : '' %>><%= a.account_code %> - <%= a.account_name %></option><% }) %></select>
+  <button class="btn">Apply</button>
+</form>
+<div class="card">
+  <h2>General Ledger</h2>
+  <table>
+    <thead><tr><th>Date</th><th>Reference</th><th>Account</th><th>Description</th><th class="num">Debit</th><th class="num">Credit</th><th class="num">Running Balance</th></tr></thead>
+    <tbody>
+      <% rows.forEach(row => { %>
+        <tr><td><%= row.entry.entry_date %></td><td><%= row.entry.entry_no %></td><td><%= row.account.account_code %> - <%= row.account.account_name %></td><td><%= row.description || row.entry.description %></td><td class="num">₱<%= formatMoney(row.debit) %></td><td class="num">₱<%= formatMoney(row.credit) %></td><td class="num">₱<%= formatMoney(row.balance) %></td></tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>

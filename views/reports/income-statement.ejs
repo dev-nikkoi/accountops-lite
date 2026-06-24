@@ -1,0 +1,15 @@
+<%- include('../partials/header', { title: 'Profit and Loss Statement' }) %>
+<%- include('../partials/reports-nav') %>
+<form class="filter-bar" method="get"><label>From</label><input type="date" name="from_date" value="<%= fromDate %>"><label>To</label><input type="date" name="to_date" value="<%= toDate %>"><button class="btn">Apply</button></form>
+<section class="grid two-col top-align">
+  <div class="card">
+    <h2>Revenue</h2>
+    <table><tbody><% statement.revenues.forEach(row => { %><tr><td><%= row.account.account_name %></td><td class="num">₱<%= formatMoney(row.amount) %></td></tr><% }) %></tbody><tfoot><tr><th>Total Revenue</th><th class="num">₱<%= formatMoney(statement.totalRevenue) %></th></tr></tfoot></table>
+  </div>
+  <div class="card">
+    <h2>Expenses</h2>
+    <table><tbody><% statement.expenses.forEach(row => { %><tr><td><%= row.account.account_name %></td><td class="num">₱<%= formatMoney(row.amount) %></td></tr><% }) %></tbody><tfoot><tr><th>Total Expenses</th><th class="num">₱<%= formatMoney(statement.totalExpenses) %></th></tr></tfoot></table>
+  </div>
+</section>
+<div class="card result-card"><span>Net Income</span><strong>₱<%= formatMoney(statement.netIncome) %></strong></div>
+<%- include('../partials/footer') %>

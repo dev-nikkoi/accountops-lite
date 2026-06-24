@@ -1,0 +1,17 @@
+<%- include('../partials/header', { title: 'Balance Sheet' }) %>
+<%- include('../partials/reports-nav') %>
+<form class="filter-bar" method="get"><label>As of</label><input type="date" name="to_date" value="<%= toDate %>"><button class="btn">Apply</button></form>
+<section class="grid two-col top-align">
+  <div class="card">
+    <h2>Assets</h2>
+    <table><tbody><% statement.assets.forEach(row => { %><tr><td><%= row.account.account_name %></td><td class="num">₱<%= formatMoney(row.amount) %></td></tr><% }) %></tbody><tfoot><tr><th>Total Assets</th><th class="num">₱<%= formatMoney(statement.totalAssets) %></th></tr></tfoot></table>
+  </div>
+  <div class="card">
+    <h2>Liabilities and Equity</h2>
+    <h3>Liabilities</h3>
+    <table><tbody><% statement.liabilities.forEach(row => { %><tr><td><%= row.account.account_name %></td><td class="num">₱<%= formatMoney(row.amount) %></td></tr><% }) %></tbody><tfoot><tr><th>Total Liabilities</th><th class="num">₱<%= formatMoney(statement.totalLiabilities) %></th></tr></tfoot></table>
+    <h3>Equity</h3>
+    <table><tbody><% statement.equity.forEach(row => { %><tr><td><%= row.account.account_name %></td><td class="num">₱<%= formatMoney(row.amount) %></td></tr><% }) %></tbody><tfoot><tr><th>Total Equity</th><th class="num">₱<%= formatMoney(statement.totalEquity) %></th></tr><tr><th>Total Liabilities + Equity</th><th class="num">₱<%= formatMoney(statement.totalLiabilitiesAndEquity) %></th></tr></tfoot></table>
+  </div>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title || 'AccountOps Lite' %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <% if (user) { %>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">AO</div>
+        <div>
+          <strong>AccountOps Lite</strong>
+          <span>Accounting Operations</span>
+        </div>
+      </div>
+      <nav>
+        <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Dashboard</a>
+        <a href="/accounts" class="<%= currentPath.startsWith('/accounts') ? 'active' : '' %>">Chart of Accounts</a>
+        <a href="/customers" class="<%= currentPath.startsWith('/customers') ? 'active' : '' %>">Customers</a>
+        <a href="/vendors" class="<%= currentPath.startsWith('/vendors') ? 'active' : '' %>">Vendors</a>
+        <a href="/invoices" class="<%= currentPath.startsWith('/invoices') ? 'active' : '' %>">Invoices / AR</a>
+        <a href="/bills" class="<%= currentPath.startsWith('/bills') ? 'active' : '' %>">Bills / AP</a>
+        <a href="/expenses" class="<%= currentPath.startsWith('/expenses') ? 'active' : '' %>">Expenses</a>
+        <a href="/journals" class="<%= currentPath.startsWith('/journals') ? 'active' : '' %>">Journal Entries</a>
+        <a href="/bank" class="<%= currentPath.startsWith('/bank') ? 'active' : '' %>">Bank Reconciliation</a>
+        <a href="/reports" class="<%= currentPath.startsWith('/reports') ? 'active' : '' %>">Reports</a>
+        <a href="/audit" class="<%= currentPath.startsWith('/audit') ? 'active' : '' %>">Audit Trail</a>
+        <a href="/settings" class="<%= currentPath.startsWith('/settings') ? 'active' : '' %>">Period Locking</a>
+      </nav>
+    </aside>
+  <% } %>
+  <main class="<%= user ? 'main' : 'auth-main' %>">
+    <% if (user) { %>
+      <header class="topbar">
+        <div>
+          <h1><%= title || 'AccountOps Lite' %></h1>
+          <p>Logged in as <strong><%= user.name %></strong> · <%= user.role %></p>
+        </div>
+        <form method="post" action="/logout">
+          <button class="btn btn-outline">Logout</button>
+        </form>
+      </header>
+    <% } %>
+    <% if (flash) { %>
+      <div class="alert <%= flash.type === 'error' ? 'alert-error' : 'alert-success' %>"><%= flash.message %></div>
+    <% } %>

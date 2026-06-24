@@ -1,0 +1,32 @@
+<%- include('partials/header', { title: 'Chart of Accounts' }) %>
+<section class="grid two-col top-align">
+  <div class="card">
+    <h2>Accounts</h2>
+    <table>
+      <thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Normal</th><th>Status</th></tr></thead>
+      <tbody>
+        <% accounts.sort((a,b) => a.account_code.localeCompare(b.account_code)).forEach(account => { %>
+          <tr>
+            <td><strong><%= account.account_code %></strong></td>
+            <td><%= account.account_name %></td>
+            <td><%= account.account_type %></td>
+            <td><%= account.normal_balance %></td>
+            <td><span class="pill"><%= account.is_active ? 'Active' : 'Inactive' %></span></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <form class="card form-card" method="post" action="/accounts">
+    <h2>Add Account</h2>
+    <label>Account Code</label><input name="account_code" placeholder="5040" required>
+    <label>Account Name</label><input name="account_name" placeholder="Transportation Expense" required>
+    <label>Account Type</label>
+    <select name="account_type" required>
+      <option>Asset</option><option>Liability</option><option>Equity</option><option>Income</option><option>Expense</option>
+    </select>
+    <button class="btn btn-primary">Save Account</button>
+    <p class="muted small">Normal balance is assigned automatically based on account type.</p>
+  </form>
+</section>
+<%- include('partials/footer') %>

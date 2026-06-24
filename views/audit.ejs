@@ -1,0 +1,20 @@
+<%- include('partials/header', { title: 'Audit Trail' }) %>
+<div class="card">
+  <h2>Audit Log</h2>
+  <table>
+    <thead><tr><th>Date/Time</th><th>User</th><th>Action</th><th>Module</th><th>Record</th><th>New Value</th></tr></thead>
+    <tbody>
+      <% auditLogs.forEach(log => { const actor = users.find(u => u.id === log.user_id); %>
+        <tr>
+          <td><%= new Date(log.created_at).toLocaleString('en-PH') %></td>
+          <td><%= actor ? actor.name : 'System' %></td>
+          <td><%= log.action %></td>
+          <td><%= log.module %></td>
+          <td><%= log.record_id || '' %></td>
+          <td><code><%= log.new_value %></code></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,23 @@
+<%- include('partials/header', { title: 'Vendors' }) %>
+<section class="grid two-col top-align">
+  <div class="card">
+    <h2>Vendor Masterfile</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Status</th></tr></thead>
+      <tbody>
+        <% vendors.forEach(vendor => { %>
+          <tr><td><strong><%= vendor.vendor_name %></strong></td><td><%= vendor.email %></td><td><%= vendor.phone %></td><td><span class="pill"><%= vendor.status %></span></td></tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <form class="card form-card" method="post" action="/vendors">
+    <h2>Add Vendor</h2>
+    <label>Vendor Name</label><input name="vendor_name" required>
+    <label>Email</label><input name="email" type="email">
+    <label>Phone</label><input name="phone">
+    <label>Address</label><textarea name="address"></textarea>
+    <button class="btn btn-primary">Save Vendor</button>
+  </form>
+</section>
+<%- include('partials/footer') %>

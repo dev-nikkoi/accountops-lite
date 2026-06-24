@@ -1,0 +1,15 @@
+<%- include('../partials/header', { title: 'Trial Balance' }) %>
+<%- include('../partials/reports-nav') %>
+<form class="filter-bar" method="get"><label>As of</label><input type="date" name="to_date" value="<%= toDate %>"><button class="btn">Apply</button></form>
+<div class="card">
+  <h2>Trial Balance</h2>
+  <table>
+    <thead><tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead>
+    <tbody>
+      <% rows.forEach(row => { %><tr><td><%= row.account.account_code %> - <%= row.account.account_name %></td><td class="num">₱<%= formatMoney(row.debit) %></td><td class="num">₱<%= formatMoney(row.credit) %></td></tr><% }) %>
+    </tbody>
+    <tfoot><tr><th>Total</th><th class="num">₱<%= formatMoney(totals.debit) %></th><th class="num">₱<%= formatMoney(totals.credit) %></th></tr></tfoot>
+  </table>
+  <p class="callout">Control check: total debit must equal total credit.</p>
+</div>
+<%- include('../partials/footer') %>

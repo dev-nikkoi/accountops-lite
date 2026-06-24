@@ -1,0 +1,7 @@
+<%- include('../partials/header', { title: 'AR Aging Report' }) %>
+<%- include('../partials/reports-nav') %>
+<div class="card">
+  <h2>Accounts Receivable Aging</h2>
+  <table><thead><tr><th>Customer</th><th>Invoice</th><th>Due Date</th><th>Bucket</th><th class="num">Balance</th></tr></thead><tbody><% rows.forEach(row => { %><tr><td><%= row.customer ? row.customer.customer_name : '' %></td><td><%= row.invoice.invoice_no %></td><td><%= row.invoice.due_date %></td><td><span class="pill"><%= row.bucket %></span></td><td class="num">₱<%= formatMoney(row.balance) %></td></tr><% }) %></tbody></table>
+</div>
+<%- include('../partials/footer') %>

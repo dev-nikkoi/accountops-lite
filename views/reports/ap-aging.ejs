@@ -1,0 +1,7 @@
+<%- include('../partials/header', { title: 'AP Aging Report' }) %>
+<%- include('../partials/reports-nav') %>
+<div class="card">
+  <h2>Accounts Payable Aging</h2>
+  <table><thead><tr><th>Vendor</th><th>Bill</th><th>Due Date</th><th>Bucket</th><th class="num">Balance</th></tr></thead><tbody><% rows.forEach(row => { %><tr><td><%= row.vendor ? row.vendor.vendor_name : '' %></td><td><%= row.bill.bill_no %></td><td><%= row.bill.due_date %></td><td><span class="pill"><%= row.bucket %></span></td><td class="num">₱<%= formatMoney(row.balance) %></td></tr><% }) %></tbody></table>
+</div>
+<%- include('../partials/footer') %>

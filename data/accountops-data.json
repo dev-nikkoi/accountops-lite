@@ -1,0 +1,444 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Admin User",
+      "email": "admin@demo.com",
+      "password_hash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+      "role": "Admin",
+      "status": "Active",
+      "created_at": "2026-06-24T13:28:51.369Z"
+    },
+    {
+      "id": 2,
+      "name": "Accounting Staff",
+      "email": "staff@demo.com",
+      "password_hash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+      "role": "Accounting Staff",
+      "status": "Active",
+      "created_at": "2026-06-24T13:28:51.370Z"
+    },
+    {
+      "id": 3,
+      "name": "Reviewer User",
+      "email": "reviewer@demo.com",
+      "password_hash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+      "role": "Reviewer",
+      "status": "Active",
+      "created_at": "2026-06-24T13:28:51.370Z"
+    },
+    {
+      "id": 4,
+      "name": "Auditor Viewer",
+      "email": "viewer@demo.com",
+      "password_hash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+      "role": "Viewer",
+      "status": "Active",
+      "created_at": "2026-06-24T13:28:51.370Z"
+    }
+  ],
+  "accounts": [
+    {
+      "id": 1,
+      "account_code": "1000",
+      "account_name": "Cash on Hand",
+      "account_type": "Asset",
+      "normal_balance": "Debit",
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "account_code": "1010",
+      "account_name": "Bank Account",
+      "account_type": "Asset",
+      "normal_balance": "Debit",
+      "is_active": true
+    },
+    {
+      "id": 3,
+      "account_code": "1100",
+      "account_name": "Accounts Receivable",
+      "account_type": "Asset",
+      "normal_balance": "Debit",
+      "is_active": true
+    },
+    {
+      "id": 4,
+      "account_code": "2000",
+      "account_name": "Accounts Payable",
+      "account_type": "Liability",
+      "normal_balance": "Credit",
+      "is_active": true
+    },
+    {
+      "id": 5,
+      "account_code": "3000",
+      "account_name": "Owner Capital",
+      "account_type": "Equity",
+      "normal_balance": "Credit",
+      "is_active": true
+    },
+    {
+      "id": 6,
+      "account_code": "4000",
+      "account_name": "Service Revenue",
+      "account_type": "Income",
+      "normal_balance": "Credit",
+      "is_active": true
+    },
+    {
+      "id": 7,
+      "account_code": "4010",
+      "account_name": "Sales Revenue",
+      "account_type": "Income",
+      "normal_balance": "Credit",
+      "is_active": true
+    },
+    {
+      "id": 8,
+      "account_code": "5000",
+      "account_name": "Rent Expense",
+      "account_type": "Expense",
+      "normal_balance": "Debit",
+      "is_active": true
+    },
+    {
+      "id": 9,
+      "account_code": "5010",
+      "account_name": "Utilities Expense",
+      "account_type": "Expense",
+      "normal_balance": "Debit",
+      "is_active": true
+    },
+    {
+      "id": 10,
+      "account_code": "5020",
+      "account_name": "Office Supplies Expense",
+      "account_type": "Expense",
+      "normal_balance": "Debit",
+      "is_active": true
+    },
+    {
+      "id": 11,
+      "account_code": "5030",
+      "account_name": "Salaries Expense",
+      "account_type": "Expense",
+      "normal_balance": "Debit",
+      "is_active": true
+    }
+  ],
+  "customers": [
+    {
+      "id": 1,
+      "customer_name": "Bright Corner Cafe",
+      "email": "billing@brightcorner.example",
+      "phone": "0917-000-0001",
+      "address": "Makati City",
+      "status": "Active"
+    },
+    {
+      "id": 2,
+      "customer_name": "NorthStar Trading",
+      "email": "acctg@northstar.example",
+      "phone": "0917-000-0002",
+      "address": "Quezon City",
+      "status": "Active"
+    }
+  ],
+  "vendors": [
+    {
+      "id": 1,
+      "vendor_name": "OfficeMart Supplies",
+      "email": "sales@officemart.example",
+      "phone": "0917-000-0003",
+      "address": "Pasig City",
+      "status": "Active"
+    },
+    {
+      "id": 2,
+      "vendor_name": "Meralco Demo Vendor",
+      "email": "support@utility.example",
+      "phone": "0917-000-0004",
+      "address": "Manila",
+      "status": "Active"
+    }
+  ],
+  "invoices": [
+    {
+      "id": 1,
+      "invoice_no": "INV-2026-0001",
+      "customer_id": 1,
+      "invoice_date": "2026-06-01",
+      "due_date": "2026-06-30",
+      "total_amount": 15000,
+      "paid_amount": 5000,
+      "status": "Partially Paid",
+      "created_by": 1,
+      "approved_by": 1,
+      "journal_entry_id": 2,
+      "posted_at": "2026-06-01T09:00:00.000Z"
+    }
+  ],
+  "invoiceItems": [
+    {
+      "id": 1,
+      "invoice_id": 1,
+      "description": "Monthly accounting support",
+      "quantity": 1,
+      "unit_price": 15000,
+      "amount": 15000,
+      "income_account_id": 6
+    }
+  ],
+  "bills": [
+    {
+      "id": 1,
+      "bill_no": "BILL-2026-0001",
+      "vendor_id": 1,
+      "bill_date": "2026-06-03",
+      "due_date": "2026-06-25",
+      "total_amount": 4200,
+      "paid_amount": 0,
+      "status": "Posted",
+      "created_by": 1,
+      "approved_by": 1,
+      "journal_entry_id": 3,
+      "posted_at": "2026-06-03T09:00:00.000Z"
+    }
+  ],
+  "billItems": [
+    {
+      "id": 1,
+      "bill_id": 1,
+      "description": "Printer ink and paper",
+      "amount": 4200,
+      "expense_account_id": 10
+    }
+  ],
+  "expenses": [
+    {
+      "id": 1,
+      "expense_no": "EXP-2026-0001",
+      "expense_date": "2026-06-05",
+      "vendor_name": "Meralco Demo Vendor",
+      "description": "Office electricity",
+      "category_account_id": 9,
+      "payment_account_id": 2,
+      "amount": 3500,
+      "payment_method": "Bank Transfer",
+      "status": "Posted",
+      "created_by": 1,
+      "approved_by": 1,
+      "journal_entry_id": 4,
+      "posted_at": "2026-06-05T09:00:00.000Z"
+    }
+  ],
+  "payments": [
+    {
+      "id": 1,
+      "payment_no": "PAY-2026-0001",
+      "payment_type": "Customer Payment",
+      "customer_id": 1,
+      "vendor_id": null,
+      "invoice_id": 1,
+      "bill_id": null,
+      "payment_date": "2026-06-10",
+      "amount": 5000,
+      "payment_method": "Bank Transfer",
+      "bank_account_id": 2,
+      "status": "Posted",
+      "journal_entry_id": 5
+    }
+  ],
+  "journalEntries": [
+    {
+      "id": 1,
+      "entry_no": "JE-2026-0001",
+      "entry_date": "2026-06-01",
+      "source_module": "Opening Balance",
+      "reference_id": null,
+      "description": "Owner initial investment",
+      "status": "Posted",
+      "created_by": 1,
+      "approved_by": 1,
+      "posted_at": "2026-06-01T08:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "entry_no": "JE-2026-0002",
+      "entry_date": "2026-06-01",
+      "source_module": "Invoice",
+      "reference_id": 1,
+      "description": "Posted invoice INV-2026-0001",
+      "status": "Posted",
+      "created_by": 1,
+      "approved_by": 1,
+      "posted_at": "2026-06-01T09:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "entry_no": "JE-2026-0003",
+      "entry_date": "2026-06-03",
+      "source_module": "Bill",
+      "reference_id": 1,
+      "description": "Posted bill BILL-2026-0001",
+      "status": "Posted",
+      "created_by": 1,
+      "approved_by": 1,
+      "posted_at": "2026-06-03T09:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "entry_no": "JE-2026-0004",
+      "entry_date": "2026-06-05",
+      "source_module": "Expense",
+      "reference_id": 1,
+      "description": "Posted expense EXP-2026-0001",
+      "status": "Posted",
+      "created_by": 1,
+      "approved_by": 1,
+      "posted_at": "2026-06-05T09:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "entry_no": "JE-2026-0005",
+      "entry_date": "2026-06-10",
+      "source_module": "Payment",
+      "reference_id": 1,
+      "description": "Customer payment PAY-2026-0001",
+      "status": "Posted",
+      "created_by": 1,
+      "approved_by": 1,
+      "posted_at": "2026-06-10T09:00:00.000Z"
+    }
+  ],
+  "journalLines": [
+    {
+      "id": 1,
+      "journal_entry_id": 1,
+      "account_id": 2,
+      "debit": 100000,
+      "credit": 0,
+      "description": "Initial cash in bank"
+    },
+    {
+      "id": 2,
+      "journal_entry_id": 1,
+      "account_id": 5,
+      "debit": 0,
+      "credit": 100000,
+      "description": "Owner capital"
+    },
+    {
+      "id": 3,
+      "journal_entry_id": 2,
+      "account_id": 3,
+      "debit": 15000,
+      "credit": 0,
+      "description": "Accounts receivable"
+    },
+    {
+      "id": 4,
+      "journal_entry_id": 2,
+      "account_id": 6,
+      "debit": 0,
+      "credit": 15000,
+      "description": "Service revenue"
+    },
+    {
+      "id": 5,
+      "journal_entry_id": 3,
+      "account_id": 10,
+      "debit": 4200,
+      "credit": 0,
+      "description": "Office supplies expense"
+    },
+    {
+      "id": 6,
+      "journal_entry_id": 3,
+      "account_id": 4,
+      "debit": 0,
+      "credit": 4200,
+      "description": "Accounts payable"
+    },
+    {
+      "id": 7,
+      "journal_entry_id": 4,
+      "account_id": 9,
+      "debit": 3500,
+      "credit": 0,
+      "description": "Utilities expense"
+    },
+    {
+      "id": 8,
+      "journal_entry_id": 4,
+      "account_id": 2,
+      "debit": 0,
+      "credit": 3500,
+      "description": "Bank payment"
+    },
+    {
+      "id": 9,
+      "journal_entry_id": 5,
+      "account_id": 2,
+      "debit": 5000,
+      "credit": 0,
+      "description": "Customer collection"
+    },
+    {
+      "id": 10,
+      "journal_entry_id": 5,
+      "account_id": 3,
+      "debit": 0,
+      "credit": 5000,
+      "description": "Reduce accounts receivable"
+    }
+  ],
+  "bankTransactions": [
+    {
+      "id": 1,
+      "bank_account_id": 2,
+      "transaction_date": "2026-06-10",
+      "description": "Deposit from Bright Corner Cafe",
+      "amount": 5000,
+      "transaction_type": "Deposit",
+      "matched_payment_id": 1,
+      "matched_journal_entry_id": 5,
+      "reconciliation_status": "Matched"
+    },
+    {
+      "id": 2,
+      "bank_account_id": 2,
+      "transaction_date": "2026-06-12",
+      "description": "Bank service charge",
+      "amount": -150,
+      "transaction_type": "Withdrawal",
+      "matched_payment_id": 1,
+      "matched_journal_entry_id": 5,
+      "reconciliation_status": "Matched"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": 2,
+      "user_id": 1,
+      "action": "Matched bank transaction",
+      "module": "Bank Reconciliation",
+      "record_id": 2,
+      "old_value": "{\"id\":2,\"bank_account_id\":2,\"transaction_date\":\"2026-06-12\",\"description\":\"Bank service charge\",\"amount\":-150,\"transaction_type\":\"Withdrawal\",\"matched_payment_id\":null,\"matched_journal_entry_id\":null,\"reconciliation_status\":\"Unmatched\"}",
+      "new_value": "{\"id\":2,\"bank_account_id\":2,\"transaction_date\":\"2026-06-12\",\"description\":\"Bank service charge\",\"amount\":-150,\"transaction_type\":\"Withdrawal\",\"matched_payment_id\":1,\"matched_journal_entry_id\":5,\"reconciliation_status\":\"Matched\"}",
+      "created_at": "2026-06-24T13:30:32.038Z"
+    },
+    {
+      "id": 1,
+      "user_id": 1,
+      "action": "Seeded demo data",
+      "module": "System",
+      "record_id": null,
+      "old_value": "",
+      "new_value": "Initial portfolio demo records",
+      "created_at": "2026-06-24T13:28:51.370Z"
+    }
+  ],
+  "lockedPeriods": []
+}

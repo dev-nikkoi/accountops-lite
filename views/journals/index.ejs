@@ -1,0 +1,22 @@
+<%- include('../partials/header', { title: 'Journal Entries' }) %>
+<div class="page-actions"><a class="btn btn-primary" href="/journals/new">New Manual Journal</a></div>
+<div class="card">
+  <h2>Posted Journal Entry Register</h2>
+  <% entries.slice().reverse().forEach(entry => { const entryLines = lines.filter(line => line.journal_entry_id === entry.id); %>
+    <div class="journal-card">
+      <div class="journal-head">
+        <div><strong><%= entry.entry_no %></strong> · <%= entry.entry_date %> · <span class="pill"><%= entry.source_module %></span></div>
+        <div><%= entry.description %></div>
+      </div>
+      <table>
+        <thead><tr><th>Account</th><th>Description</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead>
+        <tbody>
+          <% entryLines.forEach(line => { %>
+            <tr><td><%= accountName(line.account_id) %></td><td><%= line.description %></td><td class="num">₱<%= formatMoney(line.debit) %></td><td class="num">₱<%= formatMoney(line.credit) %></td></tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% }) %>
+</div>
+<%- include('../partials/footer') %>

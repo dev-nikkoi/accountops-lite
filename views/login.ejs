@@ -1,0 +1,18 @@
+<%- include('partials/header', { title: 'Login' }) %>
+<section class="login-card">
+  <div class="login-hero">
+    <div class="brand-mark large">AO</div>
+    <h1>AccountOps Lite</h1>
+    <p>A portfolio-ready accounting operations tool with double-entry posting, AR/AP workflows, reports, audit logs, and bank reconciliation.</p>
+  </div>
+  <form method="post" action="/login" class="card form-card">
+    <h2>Demo Login</h2>
+    <label>Email</label>
+    <input type="email" name="email" value="admin@demo.com" required>
+    <label>Password</label>
+    <input type="password" name="password" value="password" required>
+    <button class="btn btn-primary full">Login</button>
+    <p class="muted small">Other demo users: staff@demo.com, reviewer@demo.com, viewer@demo.com. Password: password.</p>
+  </form>
+</section>
+<%- include('partials/footer') %>

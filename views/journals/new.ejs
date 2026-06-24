@@ -1,0 +1,25 @@
+<%- include('../partials/header', { title: 'New Manual Journal Entry' }) %>
+<form class="card form-card wide" method="post" action="/journals">
+  <h2>Manual Journal Entry</h2>
+  <div class="form-grid">
+    <div><label>Entry Date</label><input type="date" name="entry_date" value="<%= today %>" required></div>
+    <div class="span-2"><label>Description</label><input name="description" placeholder="Adjustment or reclassification reason" required></div>
+  </div>
+  <h3>Lines</h3>
+  <p class="muted small">Enter at least one debit and one credit. The system rejects unbalanced entries.</p>
+  <table>
+    <thead><tr><th>Account</th><th>Line Description</th><th>Debit</th><th>Credit</th></tr></thead>
+    <tbody>
+      <% for (let i = 0; i < 4; i++) { %>
+        <tr>
+          <td><select name="account_id"><option value="">Select account</option><% accounts.forEach(a => { %><option value="<%= a.id %>"><%= a.account_code %> - <%= a.account_name %></option><% }) %></select></td>
+          <td><input name="line_description"></td>
+          <td><input type="number" step="0.01" name="debit" value="0"></td>
+          <td><input type="number" step="0.01" name="credit" value="0"></td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+  <div class="button-row"><a class="btn btn-outline" href="/journals">Cancel</a><button class="btn btn-primary">Post Journal Entry</button></div>
+</form>
+<%- include('../partials/footer') %>
